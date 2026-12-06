@@ -1,6 +1,9 @@
 # Plain-text variables for the build: Vite inlines VITE_* into the client
 # bundle at build time. The server-side SUPABASE_* values are Secrets
 # managed in the Cloudflare dashboard (not in this file).
+# pages_build_output_dir is required so Pages accepts this file at build time.
+pages_build_output_dir = "dist"
+
 [vars]
 VITE_SUPABASE_URL = "https://c--319e2c3c-81e5-47f8-9598-197958f232a8-prod.lovable.cloud"
 VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_M9Z1jWfFu7lOymxK31Ov5w_gfV3pQ76"
