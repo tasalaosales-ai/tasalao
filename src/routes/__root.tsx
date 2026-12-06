@@ -1,70 +1,69 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet,
-  Link,
   createRootRouteWithContext,
-  useRouter,
   HeadContent,
+  Link,
+  Outlet,
   Scripts,
+  useRouter,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import arboria from "../assets/arboria-book.woff2";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { CartProvider } from "@/lib/cart-context";
 
+// The Arboria font is served from the published Lovable site, because the
+// font binary cannot be uploaded through the GitHub web editor.
+const arboria = {
+  url: "https://salaos-flavor-to-chat.lovable.app/__l5e/assets-v1/406af7da-9bc9-4687-b8a6-7549502025a9/Arboria-Book.woff2",
+};
+
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Página no encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          La página que buscás no existe o cambió de lugar.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          >
-            Volver al inicio
-          </Link>
-        </div>
-      </div>
+    <div className="flex min-h-[60svh] flex-col items-center justify-center px-4 py-20 text-center">
+      <p className="font-display text-6xl">404</p>
+      <p className="mt-4 font-display text-2xl">Página no encontrada</p>
+      <p className="mt-3 text-muted-foreground">La página que buscás no existe o cambió de lugar.</p>
+      <Link
+        to="/"
+        className="mt-8 inline-flex h-10 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90"
+      >
+        Volver al inicio
+      </Link>
     </div>
   );
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  const router = useRouter();
+  console.error(error);
   useEffect(() => {
-    reportLovableError(error);
+    reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-2xl font-bold text-foreground">Algo salió mal</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Ocurrió un error inesperado. Probá recargar la página o volver más tarde.
-        </p>
-        <div className="mt-6 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => reset()}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          >
-            Reintentar
-          </button>
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground"
-          >
-            Volver al inicio
-          </Link>
-        </div>
+    <div className="flex min-h-[60svh] flex-col items-center justify-center px-4 py-20 text-center">
+      <p className="font-display text-2xl">No pudimos cargar la página</p>
+      <p className="mt-3 text-muted-foreground">Algo salió mal. Probá de nuevo o volvé al inicio.</p>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <button
+          type="button"
+          onClick={() => {
+            void router.invalidate();
+            reset();
+          }}
+          className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90"
+        >
+          Reintentar
+        </button>
+        <a
+          href="/"
+          className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground"
+        >
+          Volver al inicio
+        </a>
       </div>
     </div>
   );
@@ -72,8 +71,6 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Each content route sets its own head(). Never add og:image or twitter:image here:
-    // every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -93,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       {
         rel: "preload",
-        href: arboria,
+        href: arboria.url,
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
@@ -123,22 +120,19 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
       void router.invalidate();
-      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
-    return () => data.subscription.unsubscribe();
-  }, [router, queryClient]);
-
+    return () => subscription.unsubscribe();
+  }, [router]);
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
-        <Toaster theme="dark" />
+        <Toaster />
       </CartProvider>
     </QueryClientProvider>
   );
