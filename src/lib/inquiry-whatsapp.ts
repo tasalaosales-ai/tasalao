@@ -2,8 +2,9 @@ import { whatsappUrl } from "./format";
 
 const INQUIRY_WHATSAPP_NUMBER = "5493874875997";
 
-type ContactInquiry = { name: string; email: string; phone: string; message: string };
-type WholesaleInquiry = {
+export type ContactInquiry = { name: string; email: string; phone: string; message: string };
+
+export type WholesaleInquiry = {
   business_name: string;
   contact_name: string;
   business_type: string;
@@ -35,20 +36,22 @@ export function wholesaleWhatsAppUrl(data: WholesaleInquiry): string {
     `Ciudad: ${data.city.trim()}`,
     `Teléfono / WhatsApp: ${data.phone.trim()}`,
     `Correo: ${data.email.trim()}`,
-    `Quiero recibir la lista de precios: ${data.wants_price_list ? "Sí" : "No"}`,
     `Mensaje: ${data.message.trim()}`,
+    `Quiero recibir la lista de precios: ${data.wants_price_list ? "Sí" : "No"}`,
   ].join("\n"));
 }
 
-/** Reserve during the submit gesture so mobile browsers allow the new tab. */
 export function reserveWhatsAppWindow(): Window | null {
+  if (typeof window === "undefined") return null;
   const popup = window.open("", "_blank");
   if (popup) popup.opener = null;
   return popup;
 }
 
-/** Called only once saving succeeded; blocked popups fall back to the same tab. */
 export function openSavedInquiry(popup: Window | null, url: string): void {
-  if (popup && !popup.closed) popup.location.replace(url);
-  else window.location.assign(url);
+  if (popup && !popup.closed) {
+    popup.location.replace(url);
+  } else if (typeof window !== "undefined") {
+    window.location.assign(url);
+  }
 }
