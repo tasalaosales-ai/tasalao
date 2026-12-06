@@ -23,7 +23,8 @@
  */
 
 /*
- * Arboria Book: the owner's licensed file, bundled as src/assets/arboria-book.woff2.
+ * Arboria Book: the owner's licensed file, served from the published site
+ * (the font binary cannot be uploaded through the GitHub web editor).
  * Only the Book weight exists.
  */
 @font-face {
@@ -31,7 +32,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/arboria-book.woff2") format("woff2");
+  src: url("https://salaos-flavor-to-chat.lovable.app/__l5e/assets-v1/406af7da-9bc9-4687-b8a6-7549502025a9/Arboria-Book.woff2") format("woff2");
 }
 
 @theme inline {
