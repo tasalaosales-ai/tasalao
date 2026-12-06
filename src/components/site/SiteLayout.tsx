@@ -4,8 +4,7 @@ import { Instagram, Menu, MessageCircle, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 
-import logo from "@/assets/ta-salao-logo.svg";
-import wordmark from "@/assets/ta-salao-wordmark.svg";
+import { logoImage as logo, wordmarkImage as wordmark } from "@/lib/remote-assets";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cartLines } from "@/lib/cart";
