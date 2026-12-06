@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  cuatroSaboresHistoriaImage as cuatroSabores,
-  historia4Image as historia4,
+  cuatroSaboresImage as cuatroSabores,
+  minaImage as mina,
 } from "@/lib/remote-assets";
 import { Reveal } from "@/components/site/Reveal";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
@@ -34,22 +34,55 @@ function Historia() {
   ];
   return (
     <SiteLayout>
-      <PageHeader eyebrow="Nuestra historia" title={t["story.title"]} intro={t["story.intro"]} />
+      <PageHeader
+        eyebrow="Nuestra historia"
+        title={t["story.title"]}
+        intro={t["story.intro"]}
+      />
+      {/* Sección reutilizada de la Home: bowl a la izquierda, texto a la derecha y sin el botón porque ya se está en Historia. */}
       <section className="px-4 py-14 md:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16">
           <Reveal>
-            <img src={historia4.url} alt="Las cuatro sales TA SALAO: Malbec, Vo Ve, Cítrica y Picante" width={1376} height={832} className="aspect-[1376/832] w-full rounded-md object-cover" />
+            <img
+              src={mina.url}
+              alt="Cristales de sal de mina"
+              width={1280}
+              height={960}
+              loading="lazy"
+              className="aspect-[4/3] w-full rounded-md object-cover"
+            />
           </Reveal>
           <Reveal>
-            <h2 className="text-3xl md:text-5xl">{t["story.section_title"]}</h2>
-            <p className="mt-6 whitespace-pre-line text-lg text-muted-foreground">{t["story.section_text"]}</p>
+            <h2 className="text-3xl md:text-5xl">{t["home.story_title"]}</h2>
+            <p className="mt-6 whitespace-pre-line text-lg text-muted-foreground">
+              {t["home.story_text"]}
+            </p>
           </Reveal>
         </div>
       </section>
+      {/* Banner diseñado a ancho completo del contenedor. El título "El sabor real de la naturaleza" ya va dentro de la imagen, por eso no se agrega como H2. */}
+      <section className="px-4 pb-14 md:pb-20">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <img
+              src={cuatroSabores.url}
+              alt="Las cuatro sales TA SALAO: Vo Ve, Picante, Malbec y Cítrica"
+              width={900}
+              height={600}
+              loading="lazy"
+              className="aspect-[3/2] w-full rounded-md object-cover"
+            />
+          </Reveal>
+        </div>
+      </section>
+      {/* Recuadros: cada uno es una caja independiente con borde propio y sin contenedor con overflow-hidden, para que el texto nunca se recorte. Contenedor más ancho (max-w-7xl) para quitar el espacio negro lateral. */}
       <section className="bg-surface px-4 py-14 md:py-20">
-        <div className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2">
           {pillars.map((pillar, i) => (
-            <Reveal key={pillar.title} className="bg-card p-8 md:p-10">
+            <Reveal
+              key={pillar.title}
+              className="min-w-0 rounded-md border bg-card p-8 md:p-10"
+            >
               <p className="font-display text-primary">0{i + 1}</p>
               <h3 className="mt-4 text-2xl">{pillar.title}</h3>
               <p className="mt-3 text-muted-foreground">{pillar.text}</p>
@@ -57,11 +90,11 @@ function Historia() {
           ))}
         </div>
       </section>
+      {/* Cierre sin la foto real vieja: solo texto y botón. */}
       <section className="px-4 py-14 text-center md:py-20">
         <div className="mx-auto max-w-3xl">
           <Reveal>
-            <img src={cuatroSabores.url} alt="Las cuatro sales TA SALAO" width={900} height={600} loading="lazy" className="aspect-[3/2] w-full rounded-md object-cover" />
-            <h2 className="mt-10 text-3xl md:text-5xl">{t["story.closing_title"]}</h2>
+            <h2 className="text-3xl md:text-5xl">{t["story.closing_title"]}</h2>
             <Button asChild size="lg" className="mt-8 h-12 px-8 text-base">
               <Link to="/sabores">Ver sabores</Link>
             </Button>
