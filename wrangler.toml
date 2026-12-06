@@ -1,6 +1,7 @@
 # Plain-text variables for the build: Vite inlines VITE_* into the client
 # bundle at build time. The server-side SUPABASE_* values are Secrets
 # managed in the Cloudflare dashboard (not in this file).
+name = "tasalao"
 # pages_build_output_dir is required so Pages accepts this file at build time.
 pages_build_output_dir = "dist"
 
