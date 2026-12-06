@@ -47,9 +47,6 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-[60svh] flex-col items-center justify-center px-4 py-20 text-center">
       <p className="font-display text-2xl">No pudimos cargar la página</p>
       <p className="mt-3 text-muted-foreground">Algo salió mal. Probá de nuevo o volvé al inicio.</p>
-      <p className="mt-3 max-w-xl break-all text-xs text-muted-foreground">
-        {error instanceof Error ? `${error.name}: ${error.message}` : String(error)}
-      </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
