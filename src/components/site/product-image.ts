@@ -1,6 +1,4 @@
-import sal01 from "@/assets/sal-01.jpg";
-import sal02 from "@/assets/sal-02.jpg";
-import sal04 from "@/assets/sal-04.jpg";
+import { fallbackImage1 as sal01, fallbackImage2 as sal02, fallbackImage3 as sal04 } from "@/lib/remote-assets";
 
 const fallbacks = [sal01, sal02, sal04];
 
