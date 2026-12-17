@@ -39,7 +39,7 @@ const distributors = [
     addresses: ["Centro Comercial SLA 5.0, Local 24, Vía Aurelia"],
   },
   { name: "Mini Market El Prado", addresses: ["Barrio Privado El Prado"] },
-  { name: "Carnicería del Valle", addresses: ["Av. Roberto Romero 3655, Salta"] },
+  { name: "Del Valle Carnes Premium", addresses: ["Av. Roberto Romero 3655, Salta"] },
 ];
 
 const empty = {
