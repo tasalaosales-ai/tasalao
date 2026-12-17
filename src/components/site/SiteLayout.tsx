@@ -113,7 +113,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </a>
             {settings.instagram_url && (
               <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary">
-                <Instagram className="size-4" /> Instagram
+                <Instagram className="size-4" /> @tasalao.sales
               </a>
             )}
             {settings.contact_email && (
