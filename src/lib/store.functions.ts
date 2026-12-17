@@ -31,9 +31,9 @@ export const getSettings = createServerFn({ method: "GET" }).handler(async () =>
     throw new Error("No pudimos cargar los datos del sitio");
   }
   return (
-    data ?? {
+    data ? { ...data, instagram_url: (data.instagram_url || "https://www.instagram.com/tasalao.sales/").replace("instagram.com/tasalaosales", "instagram.com/tasalao.sales") } : {
       whatsapp_number: "",
-      instagram_url: "",
+      instagram_url: "https://www.instagram.com/tasalao.sales/",
       contact_email: "",
       phone: "",
       address: "",
