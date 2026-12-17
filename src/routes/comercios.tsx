@@ -25,13 +25,13 @@ import { submitWholesale } from "@/lib/store.functions";
 
 const audiences = ["Distribuidores", "Restaurantes", "Almacenes gourmet", "Comercios"];
 
-const distributors = [
+const distributors: { name: string; addresses: { label: string; mapsQuery?: string; mapsUrl?: string }[] }[] = [
   { name: "Don Sanca", addresses: [{ label: "Juan Carlos Dávalos 1450, Villa San Lorenzo", mapsQuery: "Don Sanca, Juan Carlos Dávalos 1450, Villa San Lorenzo, Salta" }] },
   {
     name: "Orgánica Greenstore",
     addresses: [
       { label: "Av. Yerba Buena, Complejo Garden Mall, Local 19, San Lorenzo Chico", mapsQuery: "Orgánica Greenstore, Av. Yerba Buena, Complejo Garden Mall, San Lorenzo Chico, Salta" },
-      { label: "Av. Gral. San Martín 866, Villa San Lorenzo", mapsQuery: "Orgánica Greenstore, Av. Gral. San Martín 866, Villa San Lorenzo, Salta" },
+      { label: "Av. Gral. San Martín 866, Centro Comercial Plaza, Villa San Lorenzo", mapsUrl: "https://maps.app.goo.gl/BLFq2uodCQPJaNfv6" },
     ],
   },
   {
@@ -230,7 +230,7 @@ function Comercios() {
                       key={address.label}
                       className="text-sm leading-relaxed text-muted-foreground"
                     >
-                      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.mapsQuery)}`} target="_blank" rel="noopener" className="flex items-start gap-2 hover:underline"> <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                      <a href={address.mapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.mapsQuery ?? address.label)}`} target="_blank" rel="noopener" className="flex items-start gap-2 hover:underline"> <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                       <span>{address.label}</span> </a>
                     </li>
                   ))}
