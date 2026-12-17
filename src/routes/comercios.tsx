@@ -1,7 +1,7 @@
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Store } from "lucide-react";
+import { MapPin, Store } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { comercioImage as comercio } from "@/lib/remote-assets";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
@@ -24,6 +24,23 @@ import { pageMeta } from "@/lib/seo";
 import { submitWholesale } from "@/lib/store.functions";
 
 const audiences = ["Distribuidores", "Restaurantes", "Almacenes gourmet", "Comercios"];
+
+const distributors = [
+  { name: "Don Sanca", addresses: ["Juan Carlos Dávalos 1450, Villa San Lorenzo"] },
+  {
+    name: "Orgánica Greenstore",
+    addresses: [
+      "Av. Yerba Buena, Complejo Garden Mall, Local 19, San Lorenzo Chico",
+      "Av. Gral. San Martín 866, Villa San Lorenzo",
+    ],
+  },
+  {
+    name: "Supermarket Vía Aurelia",
+    addresses: ["Centro Comercial SLA 5.0, Local 24, Vía Aurelia"],
+  },
+  { name: "Mini Market El Prado", addresses: ["Barrio Privado El Prado"] },
+  { name: "Carnicería del Valle", addresses: ["Av. Roberto Romero 3655, Salta"] },
+];
 
 const empty = {
   business_name: "",
@@ -192,6 +209,34 @@ function Comercios() {
                 </Button>
               </form>
             )}
+          </div>
+        </div>
+      </section>
+      <section className="border-t px-4 py-14 md:py-20">
+        <div className="mx-auto max-w-5xl">
+          <p className="eyebrow">Distribuidores</p>
+          <h2 className="mt-3 text-3xl md:text-4xl">Dónde encontrar TA SALAO</h2>
+          <p className="mt-4 max-w-2xl text-muted-foreground">
+            Encontrá nuestras sales gourmet en estos comercios.
+          </p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {distributors.map((distributor) => (
+              <article key={distributor.name} className="rounded-md border bg-card p-6">
+                <Store className="size-6 text-primary" aria-hidden="true" />
+                <h3 className="mt-4 text-xl">{distributor.name}</h3>
+                <ul className="mt-3 grid gap-2">
+                  {distributor.addresses.map((address) => (
+                    <li
+                      key={address}
+                      className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"
+                    >
+                      <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{address}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
