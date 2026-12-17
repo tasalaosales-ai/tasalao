@@ -26,20 +26,20 @@ import { submitWholesale } from "@/lib/store.functions";
 const audiences = ["Distribuidores", "Restaurantes", "Almacenes gourmet", "Comercios"];
 
 const distributors = [
-  { name: "Don Sanca", addresses: ["Juan Carlos Dávalos 1450, Villa San Lorenzo"] },
+  { name: "Don Sanca", addresses: [{ label: "Juan Carlos Dávalos 1450, Villa San Lorenzo", mapsQuery: "Don Sanca, Juan Carlos Dávalos 1450, Villa San Lorenzo, Salta" }] },
   {
     name: "Orgánica Greenstore",
     addresses: [
-      "Av. Yerba Buena, Complejo Garden Mall, Local 19, San Lorenzo Chico",
-      "Av. Gral. San Martín 866, Villa San Lorenzo",
+      { label: "Av. Yerba Buena, Complejo Garden Mall, Local 19, San Lorenzo Chico", mapsQuery: "Orgánica Greenstore, Av. Yerba Buena, Complejo Garden Mall, San Lorenzo Chico, Salta" },
+      { label: "Av. Gral. San Martín 866, Villa San Lorenzo", mapsQuery: "Orgánica Greenstore, Av. Gral. San Martín 866, Villa San Lorenzo, Salta" },
     ],
   },
   {
     name: "Supermarket Vía Aurelia",
-    addresses: ["Centro Comercial SLA 5.0, Local 24, Vía Aurelia"],
+    addresses: [{ label: "Centro Comercial SLA 5.0, Local 24, Vía Aurelia", mapsQuery: "Supermarket Vía Aurelia, Centro Comercial SLA 5.0, Vía Aurelia, Salta" }],
   },
-  { name: "Mini Market El Prado", addresses: ["Barrio Privado El Prado"] },
-  { name: "Del Valle Carnes Premium", addresses: ["Av. Roberto Romero 3655, Salta"] },
+  { name: "Mini Market El Prado", addresses: [{ label: "Barrio Privado El Prado", mapsQuery: "Mini Market El Prado, Barrio Privado El Prado, Salta" }] },
+  { name: "Del Valle Carnes Premium", addresses: [{ label: "Av. Roberto Romero 3655, Salta", mapsQuery: "Del Valle Carnes Premium, Av. Roberto Romero 3655, Salta" }] },
 ];
 
 const empty = {
@@ -227,11 +227,11 @@ function Comercios() {
                 <ul className="mt-3 grid gap-2">
                   {distributor.addresses.map((address) => (
                     <li
-                      key={address}
-                      className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"
+                      key={address.label}
+                      className="text-sm leading-relaxed text-muted-foreground"
                     >
-                      <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                      <span>{address}</span>
+                      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.mapsQuery)}`} target="_blank" rel="noopener" className="flex items-start gap-2 hover:underline"> <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{address.label}</span> </a>
                     </li>
                   ))}
                 </ul>
