@@ -92,7 +92,7 @@ function Contacto() {
                 <Instagram className="size-6 shrink-0 text-primary" />
                 <span>
                   <span className="block font-display text-lg">Instagram</span>
-                  <span className="block text-sm text-muted-foreground">Seguinos y escribinos</span>
+                  <span className="block text-sm text-muted-foreground">@tasalao.sales</span>
                 </span>
               </a>
             )}
