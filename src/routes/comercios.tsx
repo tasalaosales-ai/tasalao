@@ -40,6 +40,8 @@ const distributors: { name: string; addresses: { label: string; mapsQuery?: stri
   },
   { name: "Mini Market El Prado", addresses: [{ label: "Barrio Privado El Prado", mapsQuery: "Mini Market El Prado, Barrio Privado El Prado, Salta" }] },
   { name: "Del Valle Carnes Premium", addresses: [{ label: "Av. Roberto Romero 3655, Salta", mapsQuery: "Del Valle Carnes Premium, Av. Roberto Romero 3655, Salta" }] },
+  { name: "Barú Tienda Saludable", addresses: [{ label: "Almte. Brown 311, Salta", mapsQuery: "Barú Tienda Saludable, Almte. Brown 311, Salta" }] },
+  { name: "La Tienda Parador El Tipal", addresses: [{ label: "El Tipal, Salta", mapsUrl: "https://maps.app.goo.gl/uWAtUDziX1oj8n4h8" }] },
 ];
 
 const empty = {
